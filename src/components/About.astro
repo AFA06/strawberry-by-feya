@@ -1,0 +1,116 @@
+---
+import { Picture } from 'astro:assets';
+import { photo, type Lang } from '../data/products';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+---
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="wrap grid">
+    <div class="text">
+      <p class="kicker" data-reveal>{copy.aboutKicker}</p>
+      <h2 class="title" id="about-title" data-reveal style="--d:1">{copy.aboutTitle}</h2>
+      <p class="lede" data-reveal style="--d:2">{copy.aboutText}</p>
+      <blockquote data-reveal style="--d:3">
+        <p>“{copy.aboutQuote}”</p>
+        <cite>— Strawberry by Feya, {copy.aboutQuoteBy}</cite>
+      </blockquote>
+    </div>
+
+    <div class="stills">
+      <figure class="still main frame" data-reveal>
+        <Picture src={photo('fy-954')} alt="" formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(min-width: 64rem) 24rem, 64vw" loading="lazy" />
+      </figure>
+      <figure class="still side" data-reveal style="--d:2">
+        <Picture src={photo('fy-955')} alt="" formats={['avif', 'webp']} widths={[320, 520]} sizes="(min-width: 64rem) 14rem, 36vw" loading="lazy" />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-block: var(--section);
+    background: radial-gradient(50rem 30rem at 80% 50%, var(--glow), transparent 70%);
+  }
+
+  .grid {
+    display: grid;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  blockquote {
+    max-width: 30rem;
+    margin: 2.25rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  blockquote p {
+    font-family: var(--display);
+    font-size: var(--step-2);
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--gold-hi);
+  }
+
+  cite {
+    display: block;
+    margin-top: 0.6rem;
+    color: var(--cream-3);
+    font-size: var(--step--1);
+    font-style: normal;
+  }
+
+  .stills {
+    position: relative;
+    width: min(100%, 34rem);
+    margin-inline: auto;
+    padding-right: 30%;
+  }
+
+  .still {
+    margin: 0;
+  }
+
+  .still :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .main :global(picture) {
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+
+  .side {
+    position: absolute;
+    right: 0;
+    bottom: 12%;
+    width: 44%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    outline: 0.5rem solid var(--ink);
+    box-shadow: 0 30px 60px -20px var(--shadow);
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(3rem, 7vw, 8rem);
+    }
+
+    .stills {
+      margin: 0 0 0 auto;
+    }
+  }
+</style>

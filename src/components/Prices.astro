@@ -1,0 +1,157 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { berryPrices, photo, type Lang } from '../data/products';
+import { formatAmount, formatDate, telegramLink } from '../lib/format';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+---
+
+<section class="prices" id="prices" aria-labelledby="prices-title">
+  <div class="wrap grid">
+    <div class="pics" data-reveal>
+      <div class="pic tall frame">
+        <Picture src={photo('fy-945')} alt="" formats={['avif', 'webp']} widths={[480, 760, 1000]} sizes="(min-width: 64rem) 30vw, 62vw" loading="lazy" />
+      </div>
+      <div class="pic small">
+        <Picture src={photo('fy-944')} alt="" formats={['avif', 'webp']} widths={[320, 520]} sizes="(min-width: 64rem) 16vw, 40vw" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="text">
+      <p class="kicker" data-reveal>{copy.pricesKicker}</p>
+      <h2 class="title" id="prices-title" data-reveal style="--d:1">{copy.pricesTitle}</h2>
+      <p class="lede" data-reveal style="--d:2">{copy.pricesText}</p>
+
+      <ol class="menu" role="list">
+        {
+          berryPrices.map((row, i) => (
+            <li data-reveal style={`--d:${i + 2}`}>
+              <span class="what">
+                {row.label[lang]}
+                <small>{formatDate(row.date, lang)}</small>
+              </span>
+              <span class="leader" aria-hidden="true" />
+              <span class="cost">{formatAmount(row.price)} <small>{copy.sum}</small></span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="date">{copy.pricesNote}</p>
+
+      <a class="btn btn-gold cta" href={telegramLink(copy.pricesMessage)} target="_blank" rel="noopener"><Icon name="telegram" />{copy.pricesCta}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prices {
+    padding-block: var(--section);
+  }
+
+  .grid {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .pics {
+    position: relative;
+    padding: 0 18% 3rem 0;
+  }
+
+  .pic :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tall {
+    aspect-ratio: 4 / 5;
+  }
+
+  .tall :global(picture) {
+    display: block;
+    overflow: hidden;
+  }
+
+  .small {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    outline: 0.5rem solid var(--ink);
+  }
+
+  .menu {
+    margin: 2.25rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .menu li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .what {
+    display: grid;
+    gap: 0.25rem;
+    font-family: var(--display);
+    font-size: var(--step-2);
+    line-height: 1;
+  }
+
+  .what small {
+    font-family: var(--text);
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+    color: var(--cream-3);
+  }
+
+  .leader {
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 1px dotted var(--line-strong);
+    transform: translateY(-0.3rem);
+  }
+
+  .cost {
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .cost small {
+    color: var(--cream-3);
+    font-size: 0.8em;
+  }
+
+  .date {
+    margin-top: 0.85rem;
+    color: var(--cream-3);
+    font-size: var(--step--1);
+  }
+
+  .cta {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(3rem, 7vw, 8rem);
+      align-items: center;
+    }
+  }
+</style>

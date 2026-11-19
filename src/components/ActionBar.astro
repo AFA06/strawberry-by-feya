@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+import type { Lang } from '../data/products';
+import { telegramChat } from '../lib/format';
+import { site } from '../config/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+---
+
+<!-- Phones only: call and write stay one tap away once the hero has scrolled off. -->
+<div class="bar" data-action-bar>
+  <a class="btn btn-line" href={site.phones[0].href}><Icon name="phone" />{copy.call}</a>
+  <a class="btn btn-gold" href={telegramChat} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+</div>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<style>
+  .bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line);
+    transform: translateY(110%);
+    transition: transform 500ms var(--ease), background-color 400ms var(--ease);
+  }
+
+  .bar.is-visible {
+    transform: none;
+  }
+
+  .bar .btn {
+    min-height: 3rem;
+    padding-inline: 0.5rem;
+    letter-spacing: 0.12em;
+  }
+
+  .bar .btn-line {
+    background: var(--ink);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    z-index: 60;
+    max-width: calc(100% - 2rem);
+    padding: 0.8rem 1.2rem;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: var(--step--1);
+    text-align: center;
+    box-shadow: 0 20px 40px -12px var(--shadow);
+    opacity: 0;
+    transform: translate(-50%, 1rem);
+    transition: opacity 300ms var(--ease), transform 300ms var(--ease);
+    pointer-events: none;
+  }
+
+  .toast.is-on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (min-width: 48rem) {
+    .bar {
+      display: none;
+    }
+
+    .toast {
+      bottom: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+import Icon from './Icon.astro';
+import type { Lang } from '../data/products';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+---
+
+<section class="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 class="title" id="how-title" data-reveal>{copy.howTitle}</h2>
+    <ol class="steps" role="list">
+      {
+        copy.how.map((step, i) => (
+          <li data-reveal style={`--d:${i + 1}`}>
+            <span class="n">{['I', 'II', 'III'][i]}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="faq">
+      <h2 class="title" data-reveal>{copy.faqTitle}</h2>
+      <div class="items">
+        {
+          copy.faq.map((item) => (
+            <details>
+              <summary>
+                <span>{item.q}</span>
+                <Icon name="plus" />
+              </summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how {
+    padding-block: var(--section);
+    background: var(--ink-2);
+    border-top: 1px solid var(--line);
+  }
+
+  .steps {
+    display: grid;
+    gap: 2.5rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+  }
+
+  .steps li {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .n {
+    display: block;
+    margin-bottom: 1.25rem;
+    font-family: var(--display);
+    font-size: 2.25rem;
+    font-style: italic;
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .steps h3 {
+    font-size: var(--step-2);
+  }
+
+  .steps p {
+    margin-top: 0.75rem;
+    max-width: 22rem;
+    color: var(--cream-2);
+  }
+
+  .faq {
+    display: grid;
+    gap: 2rem;
+    margin-top: var(--section);
+  }
+
+  .items {
+    border-top: 1px solid var(--line);
+  }
+
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 4.25rem;
+    padding-block: 1.1rem;
+    font-family: var(--display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    line-height: 1.25;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary :global(svg) {
+    flex: none;
+    width: 1.2rem;
+    color: var(--gold);
+    transition: transform 400ms var(--ease);
+  }
+
+  details[open] summary :global(svg) {
+    transform: rotate(45deg);
+  }
+
+  summary:hover span {
+    color: var(--gold-hi);
+  }
+
+  details p {
+    max-width: 40rem;
+    padding-bottom: 1.5rem;
+    color: var(--cream-2);
+  }
+
+  @media (min-width: 48rem) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .faq {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      align-items: start;
+    }
+  }
+</style>

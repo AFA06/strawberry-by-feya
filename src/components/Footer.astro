@@ -1,0 +1,88 @@
+---
+import Logo from './Logo.astro';
+import type { Lang } from '../data/products';
+import { site } from '../config/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap inner">
+    <Logo />
+    <ul class="links" role="list">
+      <li><a href={site.channels.instagram} target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href={site.channels.telegram} target="_blank" rel="noopener">Telegram</a></li>
+      <li><a href={lang === 'ru' ? '/uz/' : '/'}>{lang === 'ru' ? 'Oʻzbekcha' : 'Русский'}</a></li>
+    </ul>
+    <p class="note">© {year} {copy.footerNote}</p>
+    {site.isDemo && <p class="demo">{copy.demoNote}</p>}
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 3rem 0 calc(6rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+  }
+
+  .inner {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .links a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--cream-2);
+    font-size: var(--step--2);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--gold);
+  }
+
+  .note,
+  .demo {
+    color: var(--cream-3);
+    font-size: var(--step--1);
+  }
+
+  .demo {
+    font-size: var(--step--2);
+    opacity: 0.8;
+  }
+
+  @media (min-width: 48rem) {
+    .footer {
+      padding-bottom: 3rem;
+    }
+
+    .inner {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+    }
+
+    .links {
+      justify-content: flex-end;
+    }
+  }
+</style>

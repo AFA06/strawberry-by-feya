@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import Hero from './Hero.astro';
+import Marquee from './Marquee.astro';
+import Red from './Red.astro';
+import Catalog from './Catalog.astro';
+import Prices from './Prices.astro';
+import Names from './Names.astro';
+import About from './About.astro';
+import Gallery from './Gallery.astro';
+import HowFaq from './HowFaq.astro';
+import Contacts from './Contacts.astro';
+import Footer from './Footer.astro';
+import ActionBar from './ActionBar.astro';
+import type { Lang } from '../data/products';
+import seed from '../data/seed.json';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<Base lang={lang}>
+  <SiteHeader lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <Marquee lang={lang} />
+    <Red lang={lang} />
+    <Catalog lang={lang} />
+    <Prices lang={lang} />
+    <Names lang={lang} />
+    <About lang={lang} />
+    <Gallery lang={lang} />
+    <HowFaq lang={lang} />
+    <Contacts lang={lang} />
+  </main>
+  <Footer lang={lang} />
+  <ActionBar lang={lang} />
+  <script type="application/json" id="seed-data" set:html={JSON.stringify(seed)} />
+</Base>
+
+<script>
+  import '../scripts/app';
+</script>

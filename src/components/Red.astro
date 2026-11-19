@@ -1,0 +1,91 @@
+---
+import seed from '../data/seed.json';
+import { cardHtml, type CardLabels, type LiveProduct } from '../lib/card';
+import type { Lang } from '../data/products';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+const labels: CardLabels = { sum: copy.sum, noPrice: copy.cardPrice, hit: copy.badge.hit };
+const [first, ...rest] = copy.redTitle.split(' ');
+/** Hits first, then the newest — the same rule the script uses with live data. */
+const picks = [...(seed as LiveProduct[])].sort((a, b) => Number(b.badge === 'hit') - Number(a.badge === 'hit')).slice(0, 4);
+---
+
+<section class="red" id="red" aria-labelledby="red-title">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker" data-reveal>{copy.redKicker}</p>
+        <h2 class="title" id="red-title" data-reveal style="--d:1">{first} <em>{rest.join(' ')}</em></h2>
+      </div>
+      <p class="lede" data-reveal style="--d:2">{copy.redText}</p>
+    </div>
+
+    <ul class="picks" role="list" data-picks set:html={picks.map((p, i) => cardHtml(p, i, labels)).join('')} />
+  </div>
+</section>
+
+<style>
+  .red {
+    padding-block: var(--section);
+  }
+
+  .head {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .picks {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 1rem;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .picks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .picks :global(.card) {
+    scroll-snap-align: start;
+  }
+
+  .picks :global(.card-img) {
+    aspect-ratio: 3 / 4;
+  }
+
+  .picks :global(.card-name) {
+    font-size: var(--step-2);
+  }
+
+  @media (min-width: 48rem) {
+    .head {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+
+    .picks {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1rem, 2vw, 2rem);
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .picks :global(.card:nth-child(even)) {
+      margin-top: 4.5rem;
+    }
+  }
+</style>

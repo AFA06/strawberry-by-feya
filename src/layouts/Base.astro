@@ -1,0 +1,88 @@
+---
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/jost/wght.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import type { Lang } from '../data/products';
+import { photo } from '../data/products';
+import { site } from '../config/site';
+import { t } from '../i18n/ui';
+import { getSearchUrls } from '../lib/search';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+const og = await getImage({ src: photo('fy-952'), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const origin = Astro.site ?? Astro.url;
+const urls = getSearchUrls(origin);
+const canonical = urls[lang];
+const ogUrl = new URL(og.src, origin).href;
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  '@id': new URL('/#store', origin).href,
+  name: site.name,
+  url: urls.ru,
+  description: copy.description,
+  image: ogUrl,
+  telephone: site.phones[0].href.slice('tel:'.length),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.uz,
+    addressLocality: 'Toshkent',
+    addressCountry: 'UZ',
+  },
+  areaServed: { '@type': 'City', name: 'Toshkent' },
+  sameAs: [site.channels.instagram, site.channels.telegram],
+};
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{copy.title}</title>
+    <meta name="description" content={copy.description} />
+    {site.isDemo && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#0c0806" data-theme-color />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ru" href={urls.ru} />
+    <link rel="alternate" hreflang="uz" href={urls.uz} />
+    <link rel="alternate" hreflang="x-default" href={urls.ru} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={copy.title} />
+    <meta property="og:description" content={copy.description} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content={copy.heroCaption} />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'uz_UZ'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!site.isDemo && <script is:inline type="application/ld+json" set:html={JSON.stringify(business).replace(/</g, '\\u003c')} />}
+    <!-- Before first paint: the visitor's saved theme, else their system setting, so the page never flashes. -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        root.classList.add('js');
+        var meta = document.querySelector('[data-theme-color]');
+        if (meta) meta.content = theme === 'light' ? '#fbf6ef' : '#0c0806';
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

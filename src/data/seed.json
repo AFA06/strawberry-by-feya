@@ -1,0 +1,308 @@
+[
+  {
+    "id": "mwn443q1",
+    "name": "Maxsus karobka",
+    "price": 240000,
+    "description": "",
+    "shape": "box",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/mwn443q1-1795066277168.jpg",
+    "badge": null,
+    "createdAt": "2026-11-19T05:31:17.936Z",
+    "ru": {
+      "name": "Специальная коробка",
+      "description": ""
+    },
+    "uz": {
+      "name": "Maxsus karobka",
+      "description": ""
+    }
+  },
+  {
+    "id": "mwn41zwo",
+    "name": "Квадрат 12 тали",
+    "price": 220000,
+    "description": "",
+    "shape": "box",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/mwn41zwo-1795066178957.jpg",
+    "badge": null,
+    "createdAt": "2026-11-19T05:29:39.926Z",
+    "ru": {
+      "name": "Квадрат 12 тали",
+      "description": ""
+    },
+    "uz": {
+      "name": "Kvadrat 12 bel",
+      "description": ""
+    }
+  },
+  {
+    "id": "mwn407d1",
+    "name": "35 sm kotta set",
+    "price": 800000,
+    "description": "",
+    "shape": "box",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/mwn407d1-1795066095390.jpg",
+    "badge": null,
+    "createdAt": "2026-11-19T05:28:16.270Z",
+    "ru": {
+      "name": "Большой набор 35 см.",
+      "description": ""
+    },
+    "uz": {
+      "name": "35 sm kotta set",
+      "description": ""
+    }
+  },
+  {
+    "id": "mwmzunil",
+    "name": "Onam",
+    "price": 700000,
+    "description": "",
+    "shape": "letter",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/mwmzunil-1795059117887.jpg",
+    "badge": null,
+    "createdAt": "2026-11-19T03:31:59.168Z",
+    "ru": {
+      "name": "Мама",
+      "description": ""
+    },
+    "uz": {
+      "name": "Onam",
+      "description": ""
+    }
+  },
+  {
+    "id": "mwmzrgsg",
+    "name": "Hohlagan harfda qib beramiz",
+    "price": 500000,
+    "description": "Harf tanlab lichkaga jonatilar",
+    "shape": "letter",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/mwmzrgsg-1795058969178.jpg",
+    "badge": null,
+    "createdAt": "2026-11-19T03:29:30.013Z",
+    "ru": {
+      "name": "Мы дадим вам письмо, которое вы хотите",
+      "description": "Письмо выбирается и отправляется в личку"
+    },
+    "uz": {
+      "name": "Hohlagan harfda qib beramiz",
+      "description": "Harf tanlab lichkaga jonatilar"
+    }
+  },
+  {
+    "id": "mwmzjirb",
+    "name": "Assorti",
+    "price": 750000,
+    "description": "Ananas \nKlubnika\nBanan\nYagodkalar",
+    "shape": "box",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/mwmzjirb-1795058598517.jpg",
+    "badge": null,
+    "createdAt": "2026-11-19T03:23:19.463Z",
+    "ru": {
+      "name": "Ассорти",
+      "description": "Ананас \nКлубника\nБанан\nЯгоды"
+    },
+    "uz": {
+      "name": "Assorti",
+      "description": "Ananas \nKlubnika\nBanan\nYagodkalar"
+    }
+  },
+  {
+    "id": "mwmzfyl7",
+    "name": "Клубника с киндером",
+    "price": 620000,
+    "description": "",
+    "shape": "box",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/mwmzfyl7-1795058432470.jpg",
+    "badge": "hit",
+    "createdAt": "2026-11-19T03:20:33.278Z",
+    "ru": {
+      "name": "Клубника с киндером",
+      "description": ""
+    },
+    "uz": {
+      "name": "Kinder bilan qulupnay",
+      "description": ""
+    }
+  },
+  {
+    "id": "fy952",
+    "name": "Красное сердце",
+    "price": 440000,
+    "description": "Клубника в молочном шоколаде с тонкими полосками, в красном сердце.",
+    "shape": "heart",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/fy952.jpg",
+    "badge": "hit",
+    "createdAt": "2026-11-10T13:44:08.399Z",
+    "ru": {
+      "name": "Красное сердце",
+      "description": "Клубника в молочном шоколаде с тонкими полосками, в красном сердце."
+    },
+    "uz": {
+      "name": "Qizil yurak",
+      "description": "Ingichka chiziqli sut shokoladidagi qulupnay, qizil yurak qutida."
+    }
+  },
+  {
+    "id": "fy956",
+    "name": "LOVE",
+    "price": null,
+    "description": "Слово LOVE из клубники в шоколаде, малины и голубики в красной коробке-сердце.",
+    "shape": "letter",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/fy956.jpg",
+    "badge": "hit",
+    "createdAt": "2026-11-10T13:44:10.578Z",
+    "ru": {
+      "name": "LOVE",
+      "description": "Слово LOVE из клубники в шоколаде, малины и голубики в красной коробке-сердце."
+    },
+    "uz": {
+      "name": "LOVE",
+      "description": "Shokoladli qulupnay, malina va golubikadan LOVE soʻzi — qizil yurak qutida."
+    }
+  },
+  {
+    "id": "fy947",
+    "name": "Двухэтажный подарок",
+    "price": 950000,
+    "description": "Сверху — сердце с ягодами и сладостями, внизу — ящик с клубникой в шоколаде.",
+    "shape": "box",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/fy947.jpg",
+    "badge": null,
+    "createdAt": "2026-11-10T13:44:12.908Z",
+    "ru": {
+      "name": "Двухэтажный подарок",
+      "description": "Сверху — сердце с ягодами и сладостями, внизу — ящик с клубникой в шоколаде."
+    },
+    "uz": {
+      "name": "Ikki qavatli sovgʻa",
+      "description": "Tepada — rezavor va shirinlikli yurak, pastda — shokoladli qulupnayli tortma quti."
+    }
+  },
+  {
+    "id": "fy951",
+    "name": "Белое сердце с бантом",
+    "price": 490000,
+    "description": "Клубника в молочном шоколаде с малиной и голубикой, красная лента.",
+    "shape": "heart",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/fy951.jpg",
+    "badge": null,
+    "createdAt": "2026-11-10T13:44:14.934Z",
+    "ru": {
+      "name": "Белое сердце с бантом",
+      "description": "Клубника в молочном шоколаде с малиной и голубикой, красная лента."
+    },
+    "uz": {
+      "name": "Bantli oq yurak",
+      "description": "Malina va golubika bilan sut shokoladidagi qulupnay, qizil lentali oq yurakda."
+    }
+  },
+  {
+    "id": "fy950",
+    "name": "Буквы и сердце",
+    "price": 550000,
+    "description": "Буквы и сердце из клубники в шоколаде в красной коробке-сумке.",
+    "shape": "letter",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/fy950.jpg",
+    "badge": null,
+    "createdAt": "2026-11-10T13:44:16.892Z",
+    "ru": {
+      "name": "Буквы и сердце",
+      "description": "Буквы и сердце из клубники в шоколаде в красной коробке-сумке."
+    },
+    "uz": {
+      "name": "Harflar va yurak",
+      "description": "Shaffof qopqoqli qizil sumka-qutida shokoladli qulupnaydan harflar va yurak."
+    }
+  },
+  {
+    "id": "fy955",
+    "name": "Розовое сердце",
+    "price": 490000,
+    "description": "Клубника в молочном и розовом шоколаде, белые шоколадные сердечки и ягоды.",
+    "shape": "heart",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/fy955.jpg",
+    "badge": null,
+    "createdAt": "2026-11-10T13:44:19.274Z",
+    "ru": {
+      "name": "Розовое сердце",
+      "description": "Клубника в молочном и розовом шоколаде, белые шоколадные сердечки и ягоды."
+    },
+    "uz": {
+      "name": "Pushti yurak",
+      "description": "Yaltiroqli sut va pushti shokoladdagi qulupnay, oq shokolad yurakchalar va rezavorlar."
+    }
+  },
+  {
+    "id": "fy946",
+    "name": "Куб с лентой",
+    "price": 950000,
+    "description": "Прозрачный куб с красной лентой: внутри сердце с клубникой в шоколаде.",
+    "shape": "box",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/fy946.jpg",
+    "badge": null,
+    "createdAt": "2026-11-10T13:44:21.232Z",
+    "ru": {
+      "name": "Куб с лентой",
+      "description": "Прозрачный куб с красной лентой: внутри сердце с клубникой в шоколаде."
+    },
+    "uz": {
+      "name": "Lentali kub",
+      "description": "Qizil lentali shaffof kub: ichida shokoladli qulupnayli yurak."
+    }
+  },
+  {
+    "id": "fy954",
+    "name": "Сердце с Nutella",
+    "price": 520000,
+    "description": "Клубника в шоколаде, ананас, голубика и баночка Nutella.",
+    "shape": "heart",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/fy954.jpg",
+    "badge": null,
+    "createdAt": "2026-11-10T13:44:23.818Z",
+    "ru": {
+      "name": "Сердце с Nutella",
+      "description": "Клубника в шоколаде, ананас, голубика и баночка Nutella."
+    },
+    "uz": {
+      "name": "Nutellali yurak",
+      "description": "Shokoladli qulupnay, ananas, golubika va bir banka Nutella — baxmal yurakda."
+    }
+  },
+  {
+    "id": "fy944",
+    "name": "Золотая коробка",
+    "price": 450000,
+    "description": "Клубника в тёмном и белом шоколаде, ежевика и малина.",
+    "shape": "box",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/fy944.jpg",
+    "badge": null,
+    "createdAt": "2026-11-10T13:44:25.635Z",
+    "ru": {
+      "name": "Золотая коробка",
+      "description": "Клубника в тёмном и белом шоколаде, ежевика и малина."
+    },
+    "uz": {
+      "name": "Oltin quti",
+      "description": "Qora va oq shokoladdagi qulupnay, maymunjon va malina — gologrammali qutida."
+    }
+  },
+  {
+    "id": "fy945",
+    "name": "Сердце-ассорти",
+    "price": 500000,
+    "description": "Клубника в тёмном и белом шоколаде, ежевика, голубика и шоколадные медальоны.",
+    "shape": "heart",
+    "image": "https://px2gvyanz3g8uh5w.public.blob.vercel-storage.com/img/fy945.jpg",
+    "badge": "hit",
+    "createdAt": "2026-11-10T13:44:28.259Z",
+    "ru": {
+      "name": "Сердце-ассорти",
+      "description": "Клубника в тёмном и белом шоколаде, ежевика, голубика и шоколадные медальоны."
+    },
+    "uz": {
+      "name": "Assorti yurak",
+      "description": "Qora va oq shokoladdagi qulupnay, maymunjon, golubika va shokolad medalonlar."
+    }
+  }
+]

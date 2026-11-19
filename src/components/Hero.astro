@@ -1,0 +1,337 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photo, type Lang } from '../data/products';
+import { site } from '../config/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+const sealText = copy.seal.repeat(2);
+---
+
+<section class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="stage wrap">
+    <div class="copy">
+      <p class="kicker" data-reveal>{copy.heroKicker}</p>
+      <h1 data-reveal style="--d:1">
+        {copy.heroTitle.map((line) => <span class="line">{line}</span>)}
+        <span class="line accent"><em class="leaf">{copy.heroAccent}</em></span>
+      </h1>
+      <p class="lede" data-reveal style="--d:2">{copy.heroText}</p>
+      <div class="actions" data-reveal style="--d:3">
+        <a class="btn btn-gold" href="#collection">{copy.heroCta}<Icon name="arrow" /></a>
+        <a class="btn btn-line" href={site.phones[0].href}><Icon name="phone" />{copy.call}</a>
+      </div>
+      <p class="note" data-reveal style="--d:4">{copy.heroNote}</p>
+    </div>
+
+    <figure class="visual" data-reveal style="--d:2">
+      <div class="arch frame">
+        <div class="arch-inner">
+          <Picture
+            src={photo('fy-952')}
+            alt={copy.heroCaption}
+            formats={['avif', 'webp']}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 64rem) 30rem, 82vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+
+      <div class="moon" aria-hidden="true">
+        <Picture src={photo('fy-955')} alt="" formats={['avif', 'webp']} widths={[240, 400]} sizes="12rem" loading="eager" />
+      </div>
+
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="seal-ring">
+          <defs>
+            <path id="seal-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+          </defs>
+          <text><textPath href="#seal-path" textLength="488">{sealText}</textPath></text>
+        </svg>
+        <svg class="seal-berry" viewBox="0 0 32 36">
+          <path d="M16 9c-7 0-12 3.4-12 9.6C4 26 10.5 33 16 34c5.5-1 12-8 12-15.4C28 12.4 23 9 16 9Z" fill="var(--berry)" />
+          <path d="M16 10.5 11 5.5l4 1.8L16 2l1 5.3 4-1.8Z" fill="var(--gold)" />
+        </svg>
+      </div>
+
+      <figcaption>{copy.heroCaption}</figcaption>
+    </figure>
+  </div>
+
+  <ul class="facts wrap" role="list">
+    {
+      copy.facts.map((fact, i) => (
+        <li data-reveal style={`--d:${i + 3}`}>
+          <span class="big">{fact.big}</span>
+          <span class="small">{fact.small}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: calc(6.5rem + env(safe-area-inset-top));
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .glow {
+    position: absolute;
+    z-index: -1;
+    top: -10%;
+    right: -15%;
+    width: min(70rem, 120vw);
+    aspect-ratio: 1;
+    background:
+      radial-gradient(closest-side, var(--glow), transparent 70%),
+      radial-gradient(closest-side at 40% 60%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 70%);
+    filter: blur(10px);
+  }
+
+  .stage {
+    display: grid;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: var(--step-5);
+    font-weight: 380;
+    line-height: 0.92;
+  }
+
+  .line {
+    display: block;
+  }
+
+  .accent {
+    margin-top: 0.08em;
+    padding-left: 0.6em;
+    font-size: 1.08em;
+  }
+
+  .accent em {
+    font-weight: 400;
+    padding-right: 0.08em;
+  }
+
+  .lede {
+    margin-top: 2rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .note {
+    margin-top: 1.25rem;
+    color: var(--cream-3);
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+  }
+
+  .visual {
+    position: relative;
+    width: min(100%, 30rem);
+    margin: 0 auto;
+    padding: 0 0 2rem;
+  }
+
+  .arch {
+    padding: 0.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px 999px 0 0;
+  }
+
+  .arch.frame::before {
+    border-radius: 999px 999px 0 0;
+    inset: -0.7rem;
+  }
+
+  .arch-inner {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 999px 999px 0 0;
+    background: var(--ink-3);
+  }
+
+  .arch-inner :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+    animation: settle 2.4s var(--ease) both;
+  }
+
+  @keyframes settle {
+    from {
+      transform: scale(1.08);
+    }
+  }
+
+  .moon {
+    position: absolute;
+    left: -1.25rem;
+    bottom: 3.25rem;
+    width: clamp(7rem, 24vw, 11rem);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    outline: 0.45rem solid var(--ink);
+    box-shadow: 0 30px 60px -20px var(--shadow);
+  }
+
+  .moon :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.15);
+  }
+
+  .seal {
+    position: absolute;
+    top: 1rem;
+    right: -1.5rem;
+    display: grid;
+    place-items: center;
+    width: clamp(6.5rem, 22vw, 8.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .seal-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: spin 40s linear infinite;
+  }
+
+  .seal-ring text {
+    fill: var(--gold);
+    font-family: var(--text);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+  }
+
+  .seal-berry {
+    width: 26%;
+    height: auto;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  figcaption {
+    margin-top: 1.1rem;
+    color: var(--cream-3);
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts li {
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+    padding: 1.5rem 1rem 1.75rem 0;
+  }
+
+  .facts li:nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+
+  .facts li:nth-child(even) {
+    padding-left: 1.25rem;
+  }
+
+  .facts li:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .big {
+    font-family: var(--display);
+    font-size: clamp(1.7rem, 1.3rem + 1.8vw, 2.8rem);
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .small {
+    color: var(--cream-2);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 48rem) {
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .facts li:nth-child(n) {
+      padding: 1.75rem 1.5rem 2rem;
+      border-bottom: 0;
+    }
+
+    .facts li:nth-child(1) {
+      padding-left: 0;
+    }
+
+    .facts li:not(:last-child) {
+      border-right: 1px solid var(--line);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      padding-top: 8rem;
+    }
+
+    .stage {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 6rem);
+    }
+
+    .visual {
+      margin: 0 0 0 auto;
+    }
+
+    .moon {
+      left: -4rem;
+    }
+
+    .seal {
+      right: -3rem;
+    }
+  }
+</style>

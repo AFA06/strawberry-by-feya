@@ -1,0 +1,150 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photo, type Lang } from '../data/products';
+import { telegramLink } from '../lib/format';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+const tiles = [
+  { file: 'fy-956', cls: 'a' },
+  { file: 'fy-950', cls: 'b' },
+  { file: 'fy-949', cls: 'c' },
+];
+---
+
+<section class="names" id="names" aria-labelledby="names-title">
+  <div class="word" aria-hidden="true">Love</div>
+
+  <div class="wrap grid">
+    <div class="text">
+      <p class="kicker" data-reveal>{copy.namesKicker}</p>
+      <h2 class="title" id="names-title" data-reveal style="--d:1">{copy.namesTitle}</h2>
+      <p class="lede" data-reveal style="--d:2">{copy.namesText}</p>
+      <ul class="points" role="list">
+        {copy.namesPoints.map((point, i) => <li data-reveal style={`--d:${i + 3}`}>{point}</li>)}
+      </ul>
+      <a class="btn btn-gold" href={telegramLink(copy.namesMessage)} target="_blank" rel="noopener" data-reveal style="--d:6">
+        <Icon name="telegram" />{copy.namesCta}
+      </a>
+    </div>
+
+    <div class="mosaic">
+      {
+        tiles.map((tile, i) => (
+          <div class:list={['tile', tile.cls]} data-reveal style={`--d:${i}`}>
+            <Picture src={photo(tile.file)} alt="" formats={['avif', 'webp']} widths={[360, 600, 900]} sizes="(min-width: 64rem) 24vw, 46vw" loading="lazy" />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .names {
+    position: relative;
+    padding-block: var(--section);
+    overflow: hidden;
+    background: var(--ink-2);
+    border-block: 1px solid var(--line);
+  }
+
+  .word {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-family: var(--display);
+    font-size: clamp(9rem, 30vw, 30rem);
+    font-style: italic;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line);
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .grid {
+    position: relative;
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .points {
+    display: grid;
+    gap: 0.9rem;
+    margin: 2rem 0 2.25rem;
+    padding: 0;
+  }
+
+  .points li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+  }
+
+  .points li::before {
+    content: '♥';
+    color: var(--berry);
+    font-size: 0.75rem;
+  }
+
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .tile {
+    overflow: hidden;
+    background: var(--ink-3);
+  }
+
+  .tile :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1600ms var(--ease);
+  }
+
+  .tile:hover :global(img) {
+    transform: scale(1.05);
+  }
+
+  .a {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .b,
+  .c {
+    aspect-ratio: 4 / 5;
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: center;
+    }
+
+    .text {
+      order: 2;
+    }
+
+    .mosaic {
+      gap: 1rem;
+    }
+
+    .a {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>
