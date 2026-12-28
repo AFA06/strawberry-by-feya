@@ -1,7 +1,9 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import { photo, type Lang } from '../data/products';
+import type { Lang } from '../data/products';
+import heroPhoto from '../assets/photos/hero-strawberry-box.jpg';
+import brandLogo from '../assets/brand/feya-logo.jpg';
 import { site } from '../config/site';
 import { t } from '../i18n/ui';
 
@@ -36,7 +38,7 @@ const sealText = copy.seal.repeat(2);
       <div class="arch frame">
         <div class="arch-inner">
           <Picture
-            src={photo('fy-952')}
+            src={heroPhoto}
             alt={copy.heroCaption}
             formats={['avif', 'webp']}
             widths={[480, 720, 960]}
@@ -47,8 +49,8 @@ const sealText = copy.seal.repeat(2);
         </div>
       </div>
 
-      <div class="moon" aria-hidden="true">
-        <Picture src={photo('fy-955')} alt="" formats={['avif', 'webp']} widths={[240, 400]} sizes="12rem" loading="eager" />
+      <div class="brand-card">
+        <Picture src={brandLogo} alt="Strawberry by Feya" formats={['avif', 'webp']} widths={[240, 400]} sizes="(min-width: 48rem) 11rem, 24vw" loading="eager" />
       </div>
 
       <div class="seal" aria-hidden="true">
@@ -185,24 +187,24 @@ const sealText = copy.seal.repeat(2);
     }
   }
 
-  .moon {
+  .brand-card {
     position: absolute;
     left: -1.25rem;
     bottom: 3.25rem;
     width: clamp(7rem, 24vw, 11rem);
     aspect-ratio: 1;
     overflow: hidden;
-    border-radius: 50%;
+    border-radius: 0.75rem;
     border: 1px solid var(--line-strong);
+    background: #fff;
     outline: 0.45rem solid var(--ink);
     box-shadow: 0 30px 60px -20px var(--shadow);
   }
 
-  .moon :global(img) {
+  .brand-card :global(img) {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    transform: scale(1.15);
+    object-fit: contain;
   }
 
   .seal {
@@ -326,7 +328,7 @@ const sealText = copy.seal.repeat(2);
       margin: 0 0 0 auto;
     }
 
-    .moon {
+    .brand-card {
       left: -4rem;
     }
 

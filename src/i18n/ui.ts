@@ -21,7 +21,7 @@ export const ui = {
     heroCta: 'Выбрать коробку',
     heroNote: 'Цена считается по ягодам — от 10 000 сум',
     seal: 'STRAWBERRY · BY · FEYA · TOSHKENT · ',
-    heroCaption: 'Красное сердце из канала',
+    heroCaption: 'Клубника в шоколаде и свежие ягоды',
 
     facts: [
       { big: '33K', small: 'подписчиков в Instagram' },
@@ -126,7 +126,7 @@ export const ui = {
     heroCta: 'Quti tanlash',
     heroNote: 'Narx qulupnay soniga qarab — 10 000 soʻmdan',
     seal: 'STRAWBERRY · BY · FEYA · TOSHKENT · ',
-    heroCaption: 'Kanaldagi qizil yurak',
+    heroCaption: 'Shokoladli qulupnay va yangi rezavorlar',
 
     facts: [
       { big: '33K', small: 'Instagram obunachilari' },
