@@ -1,0 +1,10 @@
+research/
+dist/
+.astro/
+node_modules/
+.git/
+.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store
