@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // Set this to the real domain once the owner has one; it is used for absolute OG image URLs.
-  site: 'https://strawberry-by-feya.vercel.app',
+  // Primary production origin for canonical links, structured data, sitemap and OG images.
+  site: 'https://strawberrybyfeya.uz',
   trailingSlash: 'ignore',
   build: {
     inlineStylesheets: 'auto',

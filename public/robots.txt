@@ -4,4 +4,4 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-Sitemap: https://strawberry-by-feya.vercel.app/sitemap.xml
+Sitemap: https://strawberrybyfeya.uz/sitemap.xml
