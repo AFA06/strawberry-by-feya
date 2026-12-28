@@ -5,7 +5,7 @@ export default async function handler(req, res) {
   try {
     const products = await getProducts();
     res.setHeader('Cache-Control', 'no-store');
-    res.status(200).json({ products });
+    res.status(200).json({ products, serverTime: new Date().toISOString() });
   } catch (error) {
     res.status(500).json({ products: [], error: 'unavailable' });
   }

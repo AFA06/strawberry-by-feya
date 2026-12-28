@@ -13,7 +13,7 @@ interface Props {
 const { lang } = Astro.props;
 const copy = t(lang);
 const products = (seed as LiveProduct[]).map((p) => localize(p, lang));
-const labels: CardLabels = { sum: copy.sum, noPrice: copy.cardPrice, hit: copy.badge.hit };
+const labels: CardLabels = { sum: copy.sum, noPrice: copy.cardPrice, hit: copy.badge.hit, ...copy.discount, lang };
 const shapes: Array<'all' | Shape> = ['all', 'heart', 'letter', 'box'];
 const count = (shape: 'all' | Shape) => (shape === 'all' ? products.length : products.filter((p) => p.shape === shape).length);
 ---
@@ -26,6 +26,8 @@ const count = (shape: 'all' | Shape) => (shape === 'all' ? products.length : pro
   data-order-template={copy.orderMessage('{code}', '{name}')}
   data-telegram={site.orderTelegram}
   data-lang={lang}
+  data-price-explain={copy.priceExplain}
+  data-sale-explain={copy.saleExplain}
 >
   <div class="wrap">
     <div class="head">
@@ -58,9 +60,9 @@ const count = (shape: 'all' | Shape) => (shape === 'all' ? products.length : pro
       <div class="sheet-img"><img data-sheet-img alt="" /></div>
       <div class="info">
         <h3 id="sheet-title" data-sheet-name></h3>
-        <p class="price leaf" data-sheet-price></p>
+        <p class="price" data-sheet-price></p>
         <p class="desc" data-sheet-desc></p>
-        <p class="explain">{copy.priceExplain}</p>
+        <p class="explain" data-sheet-explain>{copy.priceExplain}</p>
         <div class="order">
           <a class="btn btn-gold" data-sheet-order href={`https://t.me/${site.orderTelegram}`} target="_blank" rel="noopener"><Icon name="telegram" />{copy.orderTelegram}</a>
           <p class="hint">{copy.orderHint}</p>
@@ -261,7 +263,8 @@ const count = (shape: 'all' | Shape) => (shape === 'all' ? products.length : pro
     font-family: var(--display);
     font-size: var(--step-3);
     font-weight: 500;
-    line-height: 1;
+    line-height: 1.2;
+    color: var(--gold-hi);
   }
 
   .desc {
@@ -393,6 +396,28 @@ const count = (shape: 'all' | Shape) => (shape === 'all' ? products.length : pro
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
+
+  .card-badge-sale {
+    left: auto;
+    right: 0.85rem;
+    background: var(--berry);
+    color: #fff;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+  }
+
+  .sale-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3em 0.65em;
+    line-height: 1.4;
+  }
+
+  .price-current { color: var(--gold-hi); font-weight: 600; }
+  .price-original { color: var(--cream-3); font-size: 0.8em; font-weight: 400; }
+  .discount-term { flex-basis: 100%; color: var(--cream-3); font-family: var(--text); font-size: 0.7rem; font-weight: 400; line-height: 1.5; }
 
   .card-meta {
     display: grid;

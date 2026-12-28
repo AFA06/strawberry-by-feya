@@ -10,7 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = t(lang);
-const labels: CardLabels = { sum: copy.sum, noPrice: copy.cardPrice, hit: copy.badge.hit };
+const labels: CardLabels = { sum: copy.sum, noPrice: copy.cardPrice, hit: copy.badge.hit, ...copy.discount, lang };
 const [first, ...rest] = copy.redTitle.split(' ');
 /** Hits first, then the newest — the same rule the script uses with live data. */
 const picks = [...(seed as LiveProduct[])].sort((a, b) => Number(b.badge === 'hit') - Number(a.badge === 'hit')).slice(0, 4);

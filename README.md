@@ -66,6 +66,16 @@ Visitor ──► static Astro page ─┴─ /api/products (live list)
 - All colours are CSS custom properties. Light mode is one extra set of tokens under
   `[data-theme='light']`.
 
+## Product discounts
+
+In the admin bot, send `/start`, choose **📋 Mening qutilarim**, then **🏷 Chegirma qo'shish** under a product. Choose a percentage (or type 1–99), select **1 / 2 / 7 kun**, a custom 1–365 days, or **♾ O'zim olib tashlayman**, then confirm. A shortcut is also offered after creating a priced product.
+
+Use **🏷 Chegirmalar** (or `/discounts`) to change or remove active offers. The regular price is preserved. Timed offers expire after the selected number of full 24-hour days from confirmation; the website restores the regular price automatically. Expiry dates display in Tashkent time. Products without a numeric price need a price before receiving a discount.
+
+The RU/UZ catalogue and product sheet display the discount badge, sale price, crossed-out regular price and optional expiry. Open pages refresh offers every minute and on focus; timed offers expire locally at their deadline. Telegram order links use the current effective price.
+
+Run `npm test`, `npm run check`, and `npm run build` before deployment. Bot tests use isolated in-memory products and mocked Telegram/storage calls; they never write production data. No additional environment variables, scheduled jobs or database migrations are needed.
+
 ## Tech
 
 **Astro** · **TypeScript** · **Vercel** (hosting + serverless functions) · **Vercel Blob** ·

@@ -2,6 +2,7 @@
 // Webhook endpoint. Env: TELEGRAM_BOT_TOKEN, TELEGRAM_SECRET, BOT_PIN, SITE_URL, BLOB_READ_WRITE_TOKEN.
 import { deleteImage, getAdmins, getProducts, getState, saveAdmins, saveProducts, setState, uploadImage } from './_lib/store.js';
 import { bothLanguages } from './_lib/translate.js';
+import { getDiscount, parseDiscountPercent, parseDiscountDays } from '../lib/discount.js';
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const SITE = process.env.SITE_URL || 'https://strawberry-by-feya.vercel.app';
@@ -12,13 +13,14 @@ const API = `https://api.telegram.org/bot${TOKEN}`;
 const B = {
   add: "➕ Yangi quti qo'shish",
   list: '📋 Mening qutilarim',
+  discounts: '🏷 Chegirmalar',
   site: "🌐 Saytni ko'rish",
   cancel: '❌ Bekor qilish',
 };
 
 const SHAPES = { heart: '❤️ Yurak', letter: "🔤 Harf / so'z", box: '🎁 Quti' };
 
-const menuKeyboard = { keyboard: [[{ text: B.add }], [{ text: B.list }], [{ text: B.site }]], resize_keyboard: true, is_persistent: true };
+const menuKeyboard = { keyboard: [[{ text: B.add }], [{ text: B.list }], [{ text: B.discounts }], [{ text: B.site }]], resize_keyboard: true, is_persistent: true };
 const cancelKeyboard = { keyboard: [[{ text: B.cancel }]], resize_keyboard: true };
 
 const money = (p) => (p ? `${String(p).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} so'm` : 'Narx kelishiladi');
@@ -61,11 +63,13 @@ function largestPhoto(message) {
 const showMenu = (chat) =>
   say(
     chat,
-    "Pastdagi tugmalardan birini bosing 👇\n\n➕ — saytga yangi quti qo'shish\n📋 — qutilarni ko'rish, narxini o'zgartirish yoki o'chirish",
+    "Pastdagi tugmalardan birini bosing 👇\n\n➕ — saytga yangi quti qo'shish\n📋 — qutilarni ko'rish, narxini o'zgartirish yoki o'chirish\n🏷 — chegirmalarni ko'rish va olib tashlash",
   );
 
 function productCaption(p, i) {
   const lines = [`№${i + 1}  ${p.name}`, `💰 ${money(p.price)}`];
+  const discount = getDiscount(p);
+  if (discount) lines.push(`🏷 −${discount.percent}%: ${money(discount.finalPrice)}\n${discount.endsAt ? `⏰ ${discountDate(discount.endsAt)} gacha (Toshkent)` : "♾ O'zingiz olib tashlaguncha"}`);
   if (p.badge === 'hit') lines.push('⭐ Xit');
   if (p.description) lines.push(`📝 ${p.description}`);
   return lines.join('\n');
@@ -74,6 +78,7 @@ function productCaption(p, i) {
 function productButtons(p) {
   return inline([
     [{ text: "💰 Narxni o'zgartirish", callback_data: `price:${p.id}` }],
+    [{ text: getDiscount(p) ? `🏷 Chegirma: −${getDiscount(p).percent}%` : "🏷 Chegirma qo'shish", callback_data: `discount:${p.id}` }],
     [
       { text: '✏️ Nomini', callback_data: `name:${p.id}` },
       { text: '🖼 Rasmini', callback_data: `img:${p.id}` },
@@ -101,6 +106,59 @@ const done = (chat, text = "✅ Saqlandi! Saytda yangilandi.") =>
     text,
     reply_markup: inline([[{ text: "🌐 Saytda ko'rish", url: `${SITE}/#collection` }]]),
   }).then(() => showMenu(chat));
+
+/* ---------- Discounts: percent → duration → confirm (regular price is preserved) ---------- */
+
+function discountDate(iso) {
+  return new Intl.DateTimeFormat('uz-UZ', { timeZone: 'Asia/Tashkent', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+}
+
+async function showDiscounts(chat) {
+  const active = (await getProducts()).filter((p) => getDiscount(p));
+  if (!active.length) return say(chat, "Hozir faol chegirma yo'q.\n📋 Mening qutilarim → kerakli quti → 🏷 Chegirma qo'shish.\nYangi quti yaratilgandan keyin ham shu tugma chiqadi.");
+  await say(chat, `🏷 ${active.length} ta faol chegirma. Olib tashlash uchun quti ostidagi tugmani bosing.`);
+  for (const [i, p] of active.entries()) {
+    await say(chat, productCaption(p, i), inline([
+      [{ text: "✏️ Chegirmani o'zgartirish", callback_data: `discount:${p.id}` }],
+      [{ text: '❌ Chegirmani olib tashlash', callback_data: `discountremove:${p.id}` }],
+    ]));
+  }
+}
+
+async function startDiscount(chat, p) {
+  if (!Number.isSafeInteger(p.price) || p.price <= 0) return say(chat, "Avval qutiga 💰 raqamli narx qo'ying, keyin chegirma qo'shing.");
+  await setState(chat, { step: 'discount_percent', id: p.id });
+  const current = getDiscount(p);
+  return say(chat, `🏷 «${p.name}»\nOddiy narx: ${money(p.price)}${current ? `\nHozirgi chegirma: −${current.percent}% → ${money(current.finalPrice)}` : ''}\n\nNecha foiz chegirma? Tugmani bosing yoki 1–99 orasida son yozing (masalan: 20).`, inline([
+    [10, 15, 20, 25, 30].map((percent) => ({ text: `${percent}%`, callback_data: `dp${percent}:${p.id}` })),
+    ...(p.discount ? [[{ text: '❌ Chegirmani olib tashlash', callback_data: `discountremove:${p.id}` }]] : []),
+    [{ text: 'Bekor qilish', callback_data: `dcancel:${p.id}` }],
+  ]));
+}
+
+async function askDiscountDuration(chat, id, percent) {
+  const p = (await getProducts()).find((p) => p.id === id);
+  const offer = p && getDiscount({ price: p.price, discount: { percent } });
+  if (!offer) return say(chat, "Quti topilmadi yoki raqamli narxi yo'q. Qaytadan tanlang.");
+  await setState(chat, { step: 'discount_duration', id, percent });
+  return say(chat, `−${percent}%: ${money(p.price)} → ${money(offer.finalPrice)}\n\nQancha vaqt? Kunlar saqlagan paytdan boshlab hisoblanadi.`, inline([
+    [1, 2, 7].map((days) => ({ text: `${days} kun`, callback_data: `dd${days}:${id}` })),
+    [{ text: '✍️ Boshqa kun soni', callback_data: `ddcustom:${id}` }],
+    [{ text: "♾ O'zim olib tashlayman", callback_data: `dd0:${id}` }],
+    [{ text: 'Bekor qilish', callback_data: `dcancel:${id}` }],
+  ]));
+}
+
+async function confirmDiscount(chat, id, percent, days) {
+  const p = (await getProducts()).find((p) => p.id === id);
+  const offer = p && getDiscount({ price: p.price, discount: { percent } });
+  if (!offer || !Number.isInteger(days) || days < 0 || days > 365) return say(chat, "Quti yoki chegirma noto'g'ri. Qaytadan tanlang.");
+  await setState(chat, { step: 'discount_confirm', id, percent, days, basePrice: p.price });
+  return say(chat, `Tekshiring 👇\n\n🍓 ${p.name}\n🏷 −${percent}%\n${money(p.price)} → ${money(offer.finalPrice)}\n${days ? `⏰ ${days} kun (har kuni 24 soat), keyin o'zi tugaydi.` : "♾ O'zingiz olib tashlaguncha amal qiladi."}\n\nIstalgan payt 🏷 Chegirmalar bo'limidan olib tashlaysiz.`, inline([
+    [{ text: '✅ Chegirmani saqlash', callback_data: `discountsave:${id}` }],
+    [{ text: 'Bekor qilish', callback_data: `dcancel:${id}` }],
+  ]));
+}
 
 /* ---------- Add a box: photo → name → price → description → type → confirm ---------- */
 
@@ -169,7 +227,8 @@ async function saveDraft(chat, state) {
   });
   await saveProducts(products);
   await setState(chat, null);
-  return done(chat, `✅ Tayyor! «${d.name}» saytda paydo bo'ldi.`);
+  await done(chat, `✅ Tayyor! «${d.name}» saytda paydo bo'ldi.`);
+  if (d.price) return say(chat, "Shu yangi qutiga chegirma qo'shasizmi?", inline([[{ text: "🏷 Chegirma qo'shish", callback_data: `discount:${id}` }]]));
 }
 
 /* ---------- Message and button handlers ---------- */
@@ -206,6 +265,11 @@ async function onMessage(msg) {
     await setState(chat, null);
     return showList(chat);
   }
+  if (text === B.discounts || text === '/discounts') {
+    await setState(chat, null);
+    return showDiscounts(chat);
+  }
+  if (text === '/start' || text === '/menu') return showMenu(chat);
   if (text === B.site) {
     return tg('sendMessage', { chat_id: chat, text: 'Sizning saytingiz 👇', reply_markup: inline([[{ text: '🌐 Saytni ochish', url: SITE }]]) });
   }
@@ -219,6 +283,16 @@ async function onMessage(msg) {
   }
 
   switch (step) {
+    case 'discount_percent': {
+      const percent = parseDiscountPercent(text);
+      if (percent === null) return say(chat, '1 dan 99 gacha butun foiz yozing. Masalan: 20 yoki 20%.', cancelKeyboard);
+      return askDiscountDuration(chat, state.id, percent);
+    }
+    case 'discount_days': {
+      const days = parseDiscountDays(text);
+      if (days === null) return say(chat, '1 dan 365 gacha kun sonini yozing. Masalan: 2', cancelKeyboard);
+      return confirmDiscount(chat, state.id, state.percent, days);
+    }
     case 'add_photo': {
       const photo = largestPhoto(msg);
       if (!photo) return say(chat, 'Iltimos, rasm yuboring 📷', cancelKeyboard);
@@ -271,6 +345,7 @@ async function updateProduct(chat, id, patch) {
   const p = products.find((x) => x.id === id);
   if (!p) return say(chat, "Bu quti topilmadi (o'chirilgan bo'lishi mumkin).");
   Object.assign(p, patch);
+  if (Object.hasOwn(patch, 'price') && !p.price) p.discount = null;
   await saveProducts(products);
   await setState(chat, null);
   return done(chat);
@@ -307,6 +382,49 @@ async function onButton(q) {
   const index = products.findIndex((x) => x.id === id);
   const p = products[index];
   if (!p) return say(chat, "Bu quti topilmadi (o'chirilgan bo'lishi mumkin).");
+
+  if (action === 'discount') return startDiscount(chat, p);
+  if (action === 'discountremove') {
+    p.discount = null;
+    await saveProducts(products);
+    if (state?.id === id && state.step?.startsWith('discount_')) await setState(chat, null);
+    return done(chat, `✅ «${p.name}» chegirmasi olib tashlandi. Oddiy narx: ${money(p.price)}.`);
+  }
+  if (action === 'dcancel') {
+    if (state?.id === id && state.step?.startsWith('discount_')) await setState(chat, null);
+    return showMenu(chat);
+  }
+  if (/^dp\d+$/.test(action)) {
+    if (state?.step !== 'discount_percent' || state.id !== id) return say(chat, "Bu tugma eskirgan. Quti ostidagi 🏷 Chegirma tugmasini qayta bosing.");
+    const percent = parseDiscountPercent(action.slice(2));
+    if (percent === null) return;
+    return askDiscountDuration(chat, id, percent);
+  }
+  if (/^dd(?:custom|0|1|2|7)$/.test(action)) {
+    if (state?.step !== 'discount_duration' || state.id !== id) return say(chat, "Bu tugma eskirgan. 🏷 Chegirma tugmasidan qayta boshlang.");
+    if (action === 'ddcustom') {
+      await setState(chat, { ...state, step: 'discount_days' });
+      return say(chat, 'Necha kun? 1 dan 365 gacha son yozing. Masalan: 2', cancelKeyboard);
+    }
+    return confirmDiscount(chat, id, state.percent, Number(action.slice(2)));
+  }
+  if (action === 'discountsave') {
+    if (state?.step !== 'discount_confirm' || state.id !== id) return say(chat, "Bu chegirma allaqachon saqlangan yoki bekor qilingan. 🏷 Chegirmalar bo'limidan tekshiring.");
+    if (p.price !== state.basePrice) {
+      await setState(chat, null);
+      return say(chat, "Quti narxi o'zgargan. 🏷 Chegirma tugmasini qayta bosib yangi narxni tekshiring.");
+    }
+    const percent = parseDiscountPercent(String(state.percent));
+    const days = state.days;
+    if (percent === null || !Number.isInteger(days) || days < 0 || days > 365) return;
+    const discount = { percent, endsAt: days ? new Date(Date.now() + days * 86400000).toISOString() : null };
+    if (!getDiscount({ price: p.price, discount })) return say(chat, "Avval qutiga raqamli narx qo'ying.");
+    p.discount = discount;
+    await saveProducts(products);
+    await setState(chat, null);
+    const offer = getDiscount(p);
+    return done(chat, `✅ «${p.name}» uchun −${percent}% saqlandi!\n${money(p.price)} → ${money(offer.finalPrice)}\n${discount.endsAt ? `⏰ ${discountDate(discount.endsAt)} gacha (Toshkent). O'zi tugaydi.` : "♾ Muddat yo'q. 🏷 Chegirmalar bo'limidan istalgan payt olib tashlang."}`);
+  }
 
   switch (action) {
     case 'price':
